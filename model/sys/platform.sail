@@ -21,6 +21,10 @@ let htif_tohost_size = 8
 function enable_htif(tohost_addr : bits(64)) -> unit = htif_tohost_base = Some(trunc(tohost_addr))
 
 private function within_clint forall 'n, 0 < 'n <= max_mem_access . (Physaddr(addr) : physaddr, width : int('n)) -> bool = {
+  if not(plat_clint_enabled) then {
+    return false
+  };
+
   // To avoid overflow issues when physical memory extends to the end
   // of the addressable range, we need to perform address bound checks
   // on unsigned unbounded integers.

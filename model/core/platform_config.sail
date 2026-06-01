@@ -36,6 +36,10 @@ let plat_enable_misaligned_access : bool = config memory.misaligned.supported
 // Location of clock-interface, which should match with the spec in the DTB
 let plat_clint_base : physaddrbits = to_bits_checked(config platform.clint.base : int)
 let plat_clint_size : physaddrbits = to_bits_checked(config platform.clint.size : int)
+let plat_clint_enabled : bool = config platform.clint.enabled
+
+// Whether PMA checks are part of this platform profile.
+let plat_pma_enabled : bool = config memory.pma.enabled
 
 let plat_insns_per_tick : nat1 = config platform.instructions_per_tick
 

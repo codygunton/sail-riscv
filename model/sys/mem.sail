@@ -93,6 +93,9 @@ private function pmaCheck forall 'n, 0 < 'n <= max_mem_access .
   accTy      : MemoryAccessType(ext_access_type),
   res_or_con : bool,
 )  -> option(ExceptionType) = {
+  if not(plat_pma_enabled) then {
+    return None()
+  };
   match matching_pma(pma_regions, paddr, width) {
     None() => {
       Some(accessFaultFromAccessType(accTy))
